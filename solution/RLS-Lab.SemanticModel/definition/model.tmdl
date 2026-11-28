@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Region","Sales","UserAccess"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Region
+ref table Sales
+ref table DateTableTemplate_6348c811-63fb-4477-a6fe-2d3f2166d91f
+ref table LocalDateTable_919a5a58-009f-4f94-b671-445cbade5ad6
+ref table LocalDateTable_65e6df0c-c2d0-4236-9596-d2fd55ebf864
+ref table UserAccess
+
+ref role StaticNorth
+ref role StaticSouth
+ref role DynamicRegion
+
+ref cultureInfo en-US
+

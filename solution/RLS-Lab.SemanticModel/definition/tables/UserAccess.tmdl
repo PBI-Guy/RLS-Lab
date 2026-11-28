@@ -1,0 +1,30 @@
+table UserAccess
+	lineageTag: e6cc73aa-fee7-45ad-8d7f-7e9f0fba089b
+
+	column UPN
+		dataType: string
+		lineageTag: dee1876f-2a61-40fa-81dd-2ae5cfea8023
+		summarizeBy: none
+		sourceColumn: UPN
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionCode
+		dataType: string
+		lineageTag: 3c453dd1-b8fa-47b8-bdf3-488276af4d8d
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserAccess = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\RLS-Lab\data\UserAccess.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  #"Promoted headers"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,105 @@
+table Sales
+	lineageTag: 4e812cd2-4cc6-4f01-83c4-a38fcb113474
+
+	measure 'Total Sales' = COALESCE(SUM('Sales'[SalesAmount]), 0)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0c6216d2-57c9-4bfc-9571-982a83178aae
+
+	measure 'Sales Rows' = COALESCE(COUNTROWS('Sales'), 0)
+		formatString: 0
+		lineageTag: c3b4222e-7dd6-45cc-9849-c87ad3938d45
+
+	measure 'Total Units' = COALESCE(SUM('Sales'[Units]), 0)
+		formatString: 0
+		lineageTag: 36ee97c4-cc67-4739-9936-6d310334057c
+
+	measure 'Current User' = USERPRINCIPALNAME()
+		lineageTag: bc57478f-1049-4fec-8ba0-d61935d71931
+
+	column SalesId
+		dataType: int64
+		formatString: 0
+		lineageTag: 680e1f7d-a73a-4c76-93fc-8a474866bddd
+		summarizeBy: count
+		sourceColumn: SalesId
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionCode
+		dataType: string
+		lineageTag: cb7e6446-5afa-42ac-a038-035f8d6ad5fa
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: f56e2248-f7ca-48e4-8992-7c069a6fc036
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65a3beea-adc0-41b5-8b35-2ab72efbc648
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 9c86bd13-cdff-44ad-aeb4-a2e3442ddefa
+			defaultHierarchy: LocalDateTable_919a5a58-009f-4f94-b671-445cbade5ad6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 60b2105d-6129-44b9-ac4e-953bf0e32f02
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variation
+			isDefault
+			relationship: 2815b001-a1a9-4ffc-ae62-9f43af8c5896
+			defaultHierarchy: LocalDateTable_65e6df0c-c2d0-4236-9596-d2fd55ebf864.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SalesAmount
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a4a8451-2276-4cdf-a93a-0870ecd5d6e6
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bdfc2da-9724-4ee1-a76c-b31913c230a9
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\RLS-Lab\data\Sales.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"SalesId", Int64.Type}, {"RegionCode", type text}, {"Product", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"SalesAmount", Int64.Type}, {"Units", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

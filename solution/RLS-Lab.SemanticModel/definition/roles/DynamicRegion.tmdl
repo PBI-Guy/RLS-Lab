@@ -1,0 +1,19 @@
+role DynamicRegion
+	modelPermission: read
+
+	tablePermission Region =
+			VAR _upn = USERPRINCIPALNAME()
+			VAR _region = 'Region'[RegionCode]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            'UserAccess',
+			            'UserAccess'[UPN] = _upn
+			                && 'UserAccess'[RegionCode] = _region
+			        )
+			    ) > 0
+
+	tablePermission UserAccess = 'UserAccess'[UPN] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = 85a125d540d34525a58a809a86554e93
+

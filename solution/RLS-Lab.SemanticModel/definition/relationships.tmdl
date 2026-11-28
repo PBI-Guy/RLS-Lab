@@ -1,0 +1,14 @@
+relationship 9c86bd13-cdff-44ad-aeb4-a2e3442ddefa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.OrderDate
+	toColumn: LocalDateTable_919a5a58-009f-4f94-b671-445cbade5ad6.Date
+
+relationship 2815b001-a1a9-4ffc-ae62-9f43af8c5896
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.ShipDate
+	toColumn: LocalDateTable_65e6df0c-c2d0-4236-9596-d2fd55ebf864.Date
+
+relationship AutoDetected_2a5df1ee-a3f2-4e93-80d7-e799d29f6ca4
+	fromColumn: Sales.RegionCode
+	toColumn: Region.RegionCode
+

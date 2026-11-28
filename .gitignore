@@ -1,0 +1,8 @@
+**/.pbi/
+**/localSettings.json
+**/*.abf
+*.pbix
+*.pptx
+*.pdf
+.DS_Store
+Thumbs.db

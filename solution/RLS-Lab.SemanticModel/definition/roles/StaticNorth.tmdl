@@ -1,0 +1,9 @@
+role StaticNorth
+	modelPermission: read
+
+	tablePermission Region = [RegionCode] == "N"
+
+	tablePermission UserAccess = FALSE()
+
+	annotation PBI_Id = 676bbe1b24704ce5a96a2fe0b90f69ac
+

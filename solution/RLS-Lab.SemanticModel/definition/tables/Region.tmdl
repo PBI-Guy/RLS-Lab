@@ -1,0 +1,30 @@
+table Region
+	lineageTag: 79b494fd-9256-4580-8a33-2cccc11578ee
+
+	column RegionCode
+		dataType: string
+		lineageTag: d53487e4-7e29-4de6-9172-e37568619d2a
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d6d1dd43-901d-455d-a66a-693f7e964f8a
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\RLS-Lab\data\Region.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  #"Promoted headers"
+
+	annotation PBI_ResultType = Table
+

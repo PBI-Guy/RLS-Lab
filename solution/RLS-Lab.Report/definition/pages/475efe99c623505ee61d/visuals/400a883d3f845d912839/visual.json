@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "400a883d3f845d912839",
+  "position": {
+    "x": 922,
+    "y": 0,
+    "z": 4,
+    "height": 580,
+    "width": 580,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UserAccess"
+                    }
+                  },
+                  "Property": "UPN"
+                }
+              },
+              "queryRef": "UserAccess.UPN",
+              "nativeQueryRef": "UPN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UserAccess"
+                    }
+                  },
+                  "Property": "RegionCode"
+                }
+              },
+              "queryRef": "UserAccess.RegionCode",
+              "nativeQueryRef": "RegionCode"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9757d8e80828dbc62c61",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UserAccess"
+              }
+            },
+            "Property": "UPN"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fb298863623c4c1fd6f2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UserAccess"
+              }
+            },
+            "Property": "RegionCode"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

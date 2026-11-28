@@ -1,0 +1,10 @@
+Role,TestUPN,VisibleRegions,SalesRows,TotalSales
+No role,(not impersonated),"North, South, West",24,12000
+StaticNorth,(any),North,8,2000
+StaticSouth,(any),South,8,4000
+StaticNorth + StaticSouth,(any),"North, South",16,6000
+DynamicRegion,ana@example.com,North,8,2000
+DynamicRegion,ben@example.com,South,8,4000
+DynamicRegion,cara@example.com,West,8,6000
+DynamicRegion,lead@example.com,"North, South",16,6000
+DynamicRegion,unknown@example.com,(none),0,0
